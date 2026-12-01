@@ -262,22 +262,25 @@
   const northAmerica = document.createElement('aside');
   northAmerica.className = 'sf-na-announcement';
   const northAmericaShows = [
-    ['2027-04-20', 'Boston, US', 'MGM Music Hall at Fenway'],
-    ['2027-04-22', 'New York, US', 'Radio City Music Hall'],
-    ['2027-04-24', 'Toronto, Canada', 'Scotiabank Arena'],
-    ['2027-04-27', 'Milwaukee, US', 'The Rave – Eagles Ballroom'],
-    ['2027-04-29', 'Denver, US', 'Red Rocks Amphitheatre'],
-    ['2027-05-01', 'Arizona, US', 'Mullett Arena'],
-    ['2027-05-03', 'Los Angeles, US', 'Greek Theatre'],
-    ['2027-05-05', 'Portland, US', 'Venue to be announced'],
-    ['2027-05-07', 'Seattle, US', 'WAMU Theater'],
-    ['2027-05-09', 'Vancouver, Canada', 'Rogers Arena']
+    ['2027-04-20', 'Boston, US', 'MGM Music Hall at Fenway', 'Sold out', 'https://www.ticketmaster.com/event/0100656601C51D70'],
+    ['2027-04-22', 'New York, US', 'Radio City Music Hall', 'Sold out', 'https://www.ticketmaster.com/event/3C00656ABE8B30D1'],
+    ['2027-04-24', 'Toronto, Canada', 'Scotiabank Arena', 'Tickets listed', 'https://www.ticketmaster.ca/event/1000656ACA76BE29'],
+    ['2027-04-27', 'Milwaukee, US', 'The Rave – Eagles Ballroom', 'Sold out', 'https://www.etix.com/ticket/p/77865368/sam-fendernorth-america-tour-27-milwaukee-the-rave-eagles-club'],
+    ['2027-04-29', 'Morrison (Denver area), US', 'Red Rocks Amphitheatre', 'Sold out', 'https://www.axs.com/events/1695294/sam-fender-north-america-tour-27-tickets'],
+    ['2027-05-01', 'Tempe (Phoenix area), US', 'Mullett Arena', 'Sold out', 'https://www.ticketmaster.com/event/1900656BC0228316'],
+    ['2027-05-03', 'Los Angeles, US', 'Greek Theatre', 'Sold out', 'https://www.ticketmaster.com/event/0900656AEBAC19FB'],
+    ['2027-05-05', 'Portland, US', 'Venue to be announced', 'Presale link listed', 'https://laylo.com/samfender/m/sY0U7F'],
+    ['2027-05-07', 'Seattle, US', 'WAMU Theater', 'Sold out', 'https://www.ticketmaster.com/event/0F00656BBA38AC0C'],
+    ['2027-05-09', 'Vancouver, Canada', 'Rogers Arena', 'Tickets listed', 'https://www.ticketmaster.ca/event/11006567183E5E01']
   ];
-  const presaleUrl = 'https://laylo.com/samfender/m/sY0U7F';
-  northAmerica.innerHTML = `<small>NORTH AMERICA · GENERAL SALE 19 NOVEMBER</small><h3>NORTH AMERICA.<br>SEE YOU IN ’27.</h3><p>Ten shows across the US and Canada, 20 April–9 May 2027. General sale is Thursday 19 November at 10am venue-local time. For presale access and availability, use your emailed link and code or Sam’s Discord; mailing-list signup has closed.</p><a href="${presaleUrl}" target="_blank" rel="noreferrer">OFFICIAL PRESALE ACCESS ↗</a><div class="sf-na-presale"><h4>PRESALE & GENERAL SALE · KEY TIMES</h4><ul><li><strong>Signup closed:</strong> Monday 16 November 2026, 3pm Chicago / 4pm ET / 1pm PT.</li><li><strong>Links &amp; codes:</strong> sent by Monday 16 November, 5pm Chicago / 6pm ET / 3pm PT.</li><li><strong>Mailing-list presale:</strong> Tuesday 17 November, 10am venue-local time.</li><li><strong>Discord presale:</strong> Tuesday 17 November, noon venue-local time. Fans can access both presales.</li><li><strong>General sale:</strong> Thursday 19 November, 10am venue-local time.</li></ul><p>Venue-local time means the time zone of the show—not necessarily where you live. Milwaukee uses Chicago time.</p><a href="https://discord.gg/samfender" target="_blank" rel="noreferrer">JOIN SAM’S DISCORD ↗</a> · <a href="https://www.samfender.com/faq/" target="_blank" rel="noreferrer">OFFICIAL PRESALE FAQ ↗</a></div><details><summary>ALL 10 DATES &amp; VENUES</summary><ol>${northAmericaShows.map(([date, city, venue]) => `<li><time datetime="${date}">${dateFormat.format(new Date(date + 'T12:00:00Z'))} 2027</time><strong>${city}</strong><span>${venue}</span><a href="${presaleUrl}" target="_blank" rel="noreferrer" aria-label="Official presale access for ${city} on ${date}">ACCESS PRESALE ↗</a></li>`).join('')}</ol></details><a href="https://www.samfender.com/" target="_blank" rel="noreferrer">CONFIRMED DATES · SAM’S OFFICIAL WEBSITE ↗</a>`;
+  const northAmericaRows = northAmericaShows.map(([date, city, venue, status, url]) => {
+    const label = status === 'Tickets listed' ? 'Buy tickets' : status === 'Sold out' ? 'Official event page' : 'Official presale link';
+    return `<li><time datetime="${date}">${dateFormat.format(new Date(date + 'T12:00:00Z'))} 2027</time><strong>${city}</strong><span>${venue}</span><span class="sf-na-status">${status}</span><a href="${url}" target="_blank" rel="noreferrer" aria-label="${label} for ${city}">${label}</a></li>`;
+  }).join('');
+  northAmerica.innerHTML = `<small>TOUR TICKETS · CHECKED 30 NOVEMBER 2026</small><h3>NORTH AMERICA.<br>SEE YOU IN ’27.</h3><p>Seven of ten shows are marked sold out. Toronto and Vancouver still have official ticket listings. Portland’s venue is still to be announced, and Sam’s site links to presale access for that date. Check the official seller for current availability.</p><details><summary>ALL 10 DATES, VENUES &amp; TICKET LINKS</summary><ol>${northAmericaRows}</ol></details><a href="https://www.samfender.com/" target="_blank" rel="noreferrer">SAM’S OFFICIAL TOUR PAGE</a>`;
   section.querySelector('.latest-news-head').after(northAmerica);
-  style.textContent += '.sf-na-presale{margin-top:1.5rem;border-top:1px solid #8eb0ff;padding-top:1rem}.sf-na-presale h4{font:1.1rem/1.3 "Archivo Black",sans-serif;margin:.25rem 0 .75rem}.sf-na-presale ul{padding-left:1.25rem;margin:0}.sf-na-presale ul li{display:list-item;border:0;padding:.3rem 0;line-height:1.6}.sf-na-presale ul li strong{font-size:inherit}.sf-na-presale p{font-size:.85rem}';
-  section.querySelector('.chapter').textContent = 'UPDATED 17 NOVEMBER 2026';
+  document.querySelector('#join .america-actions')?.insertAdjacentHTML('beforebegin', '<p class="america-platinum"><strong>“Rein Me In” went Platinum in the US.</strong> Sam and Olivia Dean’s duet had passed 846 million worldwide streams by the November 2026 tour announcement. <a href="https://mullettarena.com/wp-content/uploads/2026/11/Sam-Fender-Spring-Tour.Final_.pdf#page=2" target="_blank" rel="noreferrer">Tour press release (PDF)</a></p>');
+  style.textContent += '.sf-na-announcement details summary,.sf-na-announcement li a{font-size:.875rem}.sf-na-announcement .sf-na-status{font-weight:700}.america-intro .america-platinum{font-size:1rem;line-height:1.5;margin:1rem 0}.america-platinum a{color:inherit;text-underline-offset:.2em}';
   style.textContent += `.sf-na-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#1754d1;color:#fff;border:1px solid #101010}.sf-na-announcement small,.sf-na-announcement a,.sf-na-announcement summary,.sf-na-announcement time{font:.72rem/1.5 'DM Mono',monospace}.sf-na-announcement h3{font:clamp(2rem,4vw,4rem)/.95 'Archivo Black',sans-serif;margin:1rem 0}.sf-na-announcement p{max-width:55rem;line-height:1.6}.sf-na-announcement a{color:inherit;text-underline-offset:4px}.sf-na-announcement details{margin:1.5rem 0;border-top:1px solid #8eb0ff;border-bottom:1px solid #8eb0ff}.sf-na-announcement summary{cursor:pointer;padding:1rem 0}.sf-na-announcement ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}.sf-na-announcement li{display:flex;flex-direction:column;gap:.35rem;padding:1rem 0;border-top:1px solid #8eb0ff}.sf-na-announcement li strong{font-size:1.15rem}.sf-na-announcement li span{font-size:.9rem}.sf-na-announcement li a{margin-top:.3rem}@media(max-width:650px){.sf-na-announcement ol{grid-template-columns:1fr}}`;
   const glastonbury = document.createElement('article');
   glastonbury.className = 'sf-glasto-announcement';
@@ -293,6 +296,6 @@
   glastonbury.append(glastoCopy, glastoPoster);
   style.textContent += '.sf-glasto-announcement{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}.sf-glasto-announcement> a{display:block}.sf-glasto-announcement img{display:block;width:100%;height:auto;max-width:420px;margin:auto}.sf-glasto-announcement>a span{display:block;margin-top:.75rem;text-align:center;font-size:.875rem}.sf-glasto-announcement small,.sf-glasto-announcement a{font-size:.875rem}@media(max-width:700px){.sf-glasto-announcement{grid-template-columns:1fr}.sf-glasto-announcement img{max-width:380px}}';
   section.querySelector('.latest-news-head').after(glastonbury);
-  section.querySelector('.chapter').textContent = 'UPDATED 18 NOVEMBER 2026';
+  section.querySelector('.chapter').textContent = 'UPDATED 30 NOVEMBER 2026';
   style.textContent += `.sf-glasto-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#101010;color:#fff;border:1px solid #101010}.sf-glasto-announcement small,.sf-glasto-announcement a{font:.72rem/1.5 'DM Mono',monospace}.sf-glasto-announcement h3{font:clamp(2rem,5vw,5rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0;color:#b8d9ff}.sf-glasto-announcement p{max-width:55rem;line-height:1.6}.sf-glasto-announcement a{color:#b8d9ff;text-underline-offset:4px}`;
 })();
