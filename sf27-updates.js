@@ -303,7 +303,6 @@
   glastoPoster.innerHTML = '<img src="https://www.glastonburyfestivals.co.uk/wp-content/uploads/2026/11/Glastonbury2027_socials_18.11.26-1-768x1024.png" alt="Official Glastonbury 2027 lineup poster, with Sam Fender listed among the headliners" width="768" height="1024" loading="lazy"><span>VIEW FULL-SIZE LINEUP POSTER</span>';
   glastonbury.append(glastoCopy, glastoPoster);
   style.textContent += '.sf-glasto-announcement{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}.sf-glasto-announcement> a{display:block}.sf-glasto-announcement img{display:block;width:100%;height:auto;max-width:420px;margin:auto}.sf-glasto-announcement>a span{display:block;margin-top:.75rem;text-align:center;font-size:.875rem}.sf-glasto-announcement small,.sf-glasto-announcement a{font-size:.875rem}@media(max-width:700px){.sf-glasto-announcement{grid-template-columns:1fr}.sf-glasto-announcement img{max-width:380px}}';
-  section.querySelector('.latest-news-head').after(glastonbury);
   const wayOutWest = document.createElement('article');
   wayOutWest.className = 'sf-wow-announcement';
   wayOutWest.innerHTML = `<small>FESTIVAL ANNOUNCEMENT · 2 DECEMBER 2026</small>
@@ -312,7 +311,41 @@
     <p>The organizers say this will be Sam’s only Nordic festival appearance in 2027.</p>
     <p>Limited one-day tickets: <time datetime="2026-12-03T10:00:00+01:00">Thursday, December 3 at 10 a.m. Sweden / 3 a.m. Chicago</time>. Youth 1,195 SEK · Standard 1,895 SEK · VIP 2,895 SEK.</p>
     <div class="sf-wow-links"><a href="https://www.wayoutwest.se/tickets/" target="_blank" rel="noreferrer">OFFICIAL FESTIVAL TICKETS</a><a href="https://www.wayoutwest.se/nyheter/sam-fender-confirmed-for-way-out-west-2027/" target="_blank" rel="noreferrer">FESTIVAL ANNOUNCEMENT</a><a href="https://www.instagram.com/p/DgcK7gvtI0m/" target="_blank" rel="noreferrer">WAY OUT WEST ON INSTAGRAM</a></div>`;
-  glastonbury.before(wayOutWest);
+  const festivals = document.createElement('section');
+  festivals.className = 'sf-festivals';
+  festivals.id = 'festivals-2027';
+  festivals.setAttribute('aria-labelledby', 'sf-festivals-title');
+  festivals.innerHTML = '<h3 id="sf-festivals-title">2027 FESTIVALS</h3>';
+  [
+    ['Glastonbury', '2027-06-25', 'Worthy Farm, England', glastonbury],
+    ['Rock Werchter', '2027-07-03', 'Werchter, Belgium', festival],
+    ['Way Out West', '2027-08-14', 'Gothenburg, Sweden', wayOutWest]
+  ].forEach(([name, date, location, card]) => {
+    const details = document.createElement('details');
+    details.setAttribute('name', 'sf-festival-details');
+    const summary = document.createElement('summary');
+    const festivalDate = dateFormat.format(new Date(date + 'T12:00:00Z'));
+    summary.innerHTML = `<span class="sf-festival-label">${name}</span><span class="sf-festival-date"><time datetime="${date}">${festivalDate}</time> · ${location}</span>`;
+    details.append(summary, card);
+    festivals.append(details);
+  });
+  section.querySelector('.latest-news-head').after(festivals);
+  style.textContent += `
+    .sf-festivals{margin:0 0 1.5rem;border:1px solid #101010;background:#101010;color:#fff}
+    .sf-festivals #sf-festivals-title{padding:.85rem 1.15rem;margin:0;font:1.125rem/1.2 'Archivo Black',sans-serif;color:#b8d9ff}
+    .sf-festivals>details{border-top:1px solid #536da7;margin:0}
+    .sf-festivals>details>summary{cursor:pointer;padding:.8rem 1.15rem;color:#fff;font:1rem/1.4 'Libre Franklin',sans-serif}
+    .sf-festivals>details>summary:focus-visible{outline:2px solid #b8d9ff;outline-offset:-4px}
+    .sf-festival-label{font-weight:600;margin-right:.75rem}
+    .sf-festival-date{font-size:.875rem;color:#b8d9ff}
+    .sf-festivals .sf-glasto-announcement,.sf-festivals .sf-wow-announcement{margin:0;border:0}
+    .sf-festivals .sf27-festival{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:1.5rem;padding:clamp(1.25rem,3vw,2rem)}
+    .sf-festivals .sf27-festival h3{margin:.75rem 0;font:clamp(1.5rem,3vw,2.5rem)/.95 'Archivo Black',sans-serif}
+    .sf-festivals .sf27-festival p{font-size:1rem;line-height:1.6}
+    .sf-festivals .sf27-festival small,.sf-festivals .sf27-festival a{font:.875rem/1.5 'DM Mono',monospace}
+    .sf-festivals .sf27-festival a{display:block;color:#b8d9ff;margin-top:.65rem;text-underline-offset:4px}
+    @media(max-width:650px){.sf-festivals .sf27-festival{grid-template-columns:1fr}.sf-festival-date{display:block;margin-left:1.15rem}}
+  `;
   style.textContent += `.sf-wow-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#1754d1;color:#fff;border:1px solid #101010}.sf-wow-announcement small,.sf-wow-links a{font:.875rem/1.5 'DM Mono',monospace}.sf-wow-announcement h3{font:clamp(2rem,5vw,4rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0}.sf-wow-announcement p{font-size:1rem;line-height:1.6;max-width:55rem}.sf-wow-links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:1rem}.sf-wow-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}`;
   section.querySelector('.chapter').textContent = 'UPDATED 2 DECEMBER 2026';
   style.textContent += `.sf-glasto-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#101010;color:#fff;border:1px solid #101010}.sf-glasto-announcement small,.sf-glasto-announcement a{font:.72rem/1.5 'DM Mono',monospace}.sf-glasto-announcement h3{font:clamp(2rem,5vw,5rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0;color:#b8d9ff}.sf-glasto-announcement p{max-width:55rem;line-height:1.6}.sf-glasto-announcement a{color:#b8d9ff;text-underline-offset:4px}`;
