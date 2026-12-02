@@ -296,6 +296,16 @@
   glastonbury.append(glastoCopy, glastoPoster);
   style.textContent += '.sf-glasto-announcement{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}.sf-glasto-announcement> a{display:block}.sf-glasto-announcement img{display:block;width:100%;height:auto;max-width:420px;margin:auto}.sf-glasto-announcement>a span{display:block;margin-top:.75rem;text-align:center;font-size:.875rem}.sf-glasto-announcement small,.sf-glasto-announcement a{font-size:.875rem}@media(max-width:700px){.sf-glasto-announcement{grid-template-columns:1fr}.sf-glasto-announcement img{max-width:380px}}';
   section.querySelector('.latest-news-head').after(glastonbury);
-  section.querySelector('.chapter').textContent = 'UPDATED 30 NOVEMBER 2026';
+  const wayOutWest = document.createElement('article');
+  wayOutWest.className = 'sf-wow-announcement';
+  wayOutWest.innerHTML = `<small>FESTIVAL ANNOUNCEMENT · 2 DECEMBER 2026</small>
+    <h3>WAY OUT WEST 2027.</h3>
+    <p><strong><time datetime="2027-08-14">Saturday, August 14, 2027</time> · Slottsskogen, Gothenburg, Sweden</strong></p>
+    <p>The organizers say this will be Sam’s only Nordic festival appearance in 2027.</p>
+    <p>Limited one-day tickets: <time datetime="2026-12-03T10:00:00+01:00">Thursday, December 3 at 10 a.m. Sweden / 3 a.m. Chicago</time>. Youth 1,195 SEK · Standard 1,895 SEK · VIP 2,895 SEK.</p>
+    <div class="sf-wow-links"><a href="https://www.wayoutwest.se/tickets/" target="_blank" rel="noreferrer">OFFICIAL FESTIVAL TICKETS</a><a href="https://www.wayoutwest.se/nyheter/sam-fender-confirmed-for-way-out-west-2027/" target="_blank" rel="noreferrer">FESTIVAL ANNOUNCEMENT</a></div>`;
+  glastonbury.before(wayOutWest);
+  style.textContent += `.sf-wow-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#1754d1;color:#fff;border:1px solid #101010}.sf-wow-announcement small,.sf-wow-links a{font:.875rem/1.5 'DM Mono',monospace}.sf-wow-announcement h3{font:clamp(2rem,5vw,4rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0}.sf-wow-announcement p{font-size:1rem;line-height:1.6;max-width:55rem}.sf-wow-links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:1rem}.sf-wow-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}`;
+  section.querySelector('.chapter').textContent = 'UPDATED 2 DECEMBER 2026';
   style.textContent += `.sf-glasto-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#101010;color:#fff;border:1px solid #101010}.sf-glasto-announcement small,.sf-glasto-announcement a{font:.72rem/1.5 'DM Mono',monospace}.sf-glasto-announcement h3{font:clamp(2rem,5vw,5rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0;color:#b8d9ff}.sf-glasto-announcement p{max-width:55rem;line-height:1.6}.sf-glasto-announcement a{color:#b8d9ff;text-underline-offset:4px}`;
 })();
