@@ -269,7 +269,7 @@
     ['2027-04-29', 'Morrison (Denver area), US', 'Red Rocks Amphitheatre', 'Sold out', 'https://www.axs.com/events/1695294/sam-fender-north-america-tour-27-tickets'],
     ['2027-05-01', 'Tempe (Phoenix area), US', 'Mullett Arena', 'Sold out', 'https://www.ticketmaster.com/event/1900656BC0228316'],
     ['2027-05-03', 'Los Angeles, US', 'Greek Theatre', 'Sold out', 'https://www.ticketmaster.com/event/0900656AEBAC19FB'],
-    ['2027-05-05', 'Portland, US', 'Venue to be announced', 'Presale link listed', 'https://laylo.com/samfender/m/sY0U7F'],
+    ['2027-05-05', 'Portland, Oregon, US', 'Stumptown Music Hall', 'Presale link listed', 'https://laylo.com/samfender/m/sY0U7F'],
     ['2027-05-07', 'Seattle, US', 'WAMU Theater', 'Sold out', 'https://www.ticketmaster.com/event/0F00656BBA38AC0C'],
     ['2027-05-09', 'Vancouver, Canada', 'Rogers Arena', 'Tickets listed', 'https://www.ticketmaster.ca/event/11006567183E5E01']
   ];
@@ -277,7 +277,7 @@
     const label = status === 'Tickets listed' ? 'Buy tickets' : status === 'Sold out' ? 'Official event page' : 'Official presale link';
     return `<li><time datetime="${date}">${dateFormat.format(new Date(date + 'T12:00:00Z'))} 2027</time><strong>${city}</strong><span>${venue}</span><span class="sf-na-status">${status}</span><a href="${url}" target="_blank" rel="noreferrer" aria-label="${label} for ${city}">${label}</a></li>`;
   }).join('');
-  northAmerica.innerHTML = `<small>TOUR TICKETS · CHECKED 30 NOVEMBER 2026</small><h3>NORTH AMERICA.<br>SEE YOU IN ’27.</h3><p>Seven of ten shows are marked sold out. Toronto and Vancouver still have official ticket listings. Portland’s venue is still to be announced, and Sam’s site links to presale access for that date. Check the official seller for current availability.</p><details><summary>ALL 10 DATES, VENUES &amp; TICKET LINKS</summary><ol>${northAmericaRows}</ol></details><a href="https://www.samfender.com/" target="_blank" rel="noreferrer">SAM’S OFFICIAL TOUR PAGE</a>`;
+  northAmerica.innerHTML = `<small>TOUR TICKETS · CHECKED 7 DECEMBER 2026</small><h3>NORTH AMERICA.<br>SEE YOU IN ’27.</h3><p>Seven of ten shows are marked sold out. Toronto and Vancouver still have official ticket listings. Portland’s May 5 show is at Stumptown Music Hall. Sam’s official tour page still lists a presale link for that date. Check the official seller for current availability.</p><details><summary>ALL 10 DATES, VENUES &amp; TICKET LINKS</summary><ol>${northAmericaRows}</ol></details><a href="https://www.samfender.com/" target="_blank" rel="noreferrer">SAM’S OFFICIAL TOUR PAGE</a>`;
   section.querySelector('.latest-news-head').after(northAmerica);
   document.querySelector('#join .america-actions')?.insertAdjacentHTML('beforebegin', '<p class="america-platinum"><strong>“Rein Me In” went Platinum in the US.</strong> Sam and Olivia Dean’s duet had passed 846 million worldwide streams by the November 2026 tour announcement. <a href="https://mullettarena.com/wp-content/uploads/2026/11/Sam-Fender-Spring-Tour.Final_.pdf#page=2" target="_blank" rel="noreferrer">Tour press release (PDF)</a></p>');
   document.querySelector('#join .america-platinum')?.insertAdjacentHTML('afterend', `
