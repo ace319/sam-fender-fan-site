@@ -85,8 +85,9 @@
 
   const dates = [...festivals.querySelectorAll('summary')].map(summary => {
     const name = summary.querySelector('.sf-festival-label').textContent;
+    const days = summary.querySelector('.sf-festival-days');
     const date = summary.querySelector('time');
-    return `<li><time datetime="${date.dateTime}">${date.textContent}</time> ${name}</li>`;
+    return `<li>${days?.innerHTML ?? `<time datetime="${date.dateTime}">${date.textContent}</time>`} ${name}</li>`;
   }).join('');
   const quickLive = document.createElement('section');
   quickLive.id = 'home-live';
@@ -119,7 +120,7 @@
   feature.append(wrapped);
   newest.append(feature);
   newest.insertAdjacentHTML('beforeend', `<ul class="sf-home-headlines">
-    <li><a href="${liveLink('festivals')}">Sam returns to Way Out West on August 14</a></li>
+    <li><a href="${liveLink('festivals')}">Sam to headline Lowlands in the Netherlands</a></li>
     <li><a href="?page=music">Watch Sam’s Rolling Stones cover</a></li>
     </ul>`);
   news.replaceChildren(quickLive, newest);
