@@ -311,6 +311,15 @@
     <p>The organizers say this will be Sam’s only Nordic festival appearance in 2027.</p>
     <p>Limited one-day tickets: <time datetime="2026-12-03T10:00:00+01:00">Thursday, December 3 at 10 a.m. Sweden / 3 a.m. Chicago</time>. Youth 1,195 SEK · Standard 1,895 SEK · VIP 2,895 SEK.</p>
     <div class="sf-wow-links"><a href="https://www.wayoutwest.se/tickets/" target="_blank" rel="noreferrer">OFFICIAL FESTIVAL TICKETS</a><a href="https://www.wayoutwest.se/nyheter/sam-fender-confirmed-for-way-out-west-2027/" target="_blank" rel="noreferrer">FESTIVAL ANNOUNCEMENT</a><a href="https://www.instagram.com/p/DgcK7gvtI0m/" target="_blank" rel="noreferrer">WAY OUT WEST ON INSTAGRAM</a></div>`;
+  const lowlands = document.createElement('article');
+  lowlands.className = 'sf27-festival sf-lowlands';
+  lowlands.innerHTML = `<div><small>CONFIRMED · 7 DECEMBER 2026</small>
+    <h3>LOWLANDS 2027</h3>
+    <p>Sam is the first headliner announced for Lowlands, at the Walibi festival grounds in Biddinghuizen, Netherlands. The festival runs August 20–22, 2027; his exact performance day is still TBA.</p>
+    <p><strong>General sale:</strong> <time datetime="2026-12-12T10:00:00+01:00">Saturday, December 12, 2026 at 10 a.m. Netherlands time / 3 a.m. Chicago</time>. Ticketmaster also lists a VodafoneZiggo presale for invited fans on December 10 at the same local time.</p>
+    <p>The €365 weekend pass includes camping, the shuttle from Lelystad station, and service fees. No single-day tickets are offered.</p>
+    <a href="https://www.ticketmaster.nl/event/lowlands-2027-festivalticket-tickets/1389736774?language=en-us" target="_blank" rel="noreferrer">OFFICIAL FESTIVAL TICKETS</a>
+    <a href="https://lowlands.nl/acts/sam-fender/" target="_blank" rel="noreferrer">SAM’S OFFICIAL LOWLANDS LISTING</a></div>`;
   const festivals = document.createElement('section');
   festivals.className = 'sf-festivals';
   festivals.id = 'festivals-2027';
@@ -319,13 +328,17 @@
   [
     ['Glastonbury', '2027-06-25', 'Worthy Farm, England', glastonbury],
     ['Rock Werchter', '2027-07-03', 'Werchter, Belgium', festival],
-    ['Way Out West', '2027-08-14', 'Gothenburg, Sweden', wayOutWest]
-  ].forEach(([name, date, location, card]) => {
+    ['Way Out West', '2027-08-14', 'Gothenburg, Sweden', wayOutWest],
+    ['Lowlands', '2027-08-20', 'Biddinghuizen, Netherlands · set day TBA', lowlands, '2027-08-22']
+  ].forEach(([name, date, location, card, endDate]) => {
     const details = document.createElement('details');
     details.setAttribute('name', 'sf-festival-details');
     const summary = document.createElement('summary');
-    const festivalDate = dateFormat.format(new Date(date + 'T12:00:00Z'));
-    summary.innerHTML = `<span class="sf-festival-label">${name}</span><span class="sf-festival-date"><time datetime="${date}">${festivalDate}</time> · ${location}</span>`;
+    const start = new Date(date + 'T12:00:00Z');
+    const dateMarkup = endDate
+      ? `<time datetime="${date}">${start.getUTCDate()}</time>–<time datetime="${endDate}">${dateFormat.format(new Date(endDate + 'T12:00:00Z'))}</time>`
+      : `<time datetime="${date}">${dateFormat.format(start)}</time>`;
+    summary.innerHTML = `<span class="sf-festival-label">${name}</span><span class="sf-festival-date"><span class="sf-festival-days">${dateMarkup}</span> · ${location}</span>`;
     details.append(summary, card);
     festivals.append(details);
   });
@@ -340,6 +353,7 @@
     .sf-festival-date{font-size:.875rem;color:#b8d9ff}
     .sf-festivals .sf-glasto-announcement,.sf-festivals .sf-wow-announcement{margin:0;border:0}
     .sf-festivals .sf27-festival{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:1.5rem;padding:clamp(1.25rem,3vw,2rem)}
+    .sf-festivals .sf-lowlands{display:block}
     .sf-festivals .sf27-festival h3{margin:.75rem 0;font:clamp(1.5rem,3vw,2.5rem)/.95 'Archivo Black',sans-serif}
     .sf-festivals .sf27-festival p{font-size:1rem;line-height:1.6}
     .sf-festivals .sf27-festival small,.sf-festivals .sf27-festival a{font:.875rem/1.5 'DM Mono',monospace}
@@ -347,6 +361,6 @@
     @media(max-width:650px){.sf-festivals .sf27-festival{grid-template-columns:1fr}.sf-festival-date{display:block;margin-left:1.15rem}}
   `;
   style.textContent += `.sf-wow-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#1754d1;color:#fff;border:1px solid #101010}.sf-wow-announcement small,.sf-wow-links a{font:.875rem/1.5 'DM Mono',monospace}.sf-wow-announcement h3{font:clamp(2rem,5vw,4rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0}.sf-wow-announcement p{font-size:1rem;line-height:1.6;max-width:55rem}.sf-wow-links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:1rem}.sf-wow-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}`;
-  section.querySelector('.chapter').textContent = 'UPDATED 2 DECEMBER 2026';
+  section.querySelector('.chapter').textContent = 'UPDATED 7 DECEMBER 2026';
   style.textContent += `.sf-glasto-announcement{padding:clamp(1.5rem,3vw,2.5rem);margin-bottom:1.5rem;background:#101010;color:#fff;border:1px solid #101010}.sf-glasto-announcement small,.sf-glasto-announcement a{font:.72rem/1.5 'DM Mono',monospace}.sf-glasto-announcement h3{font:clamp(2rem,5vw,5rem)/.95 'Archivo Black',sans-serif;letter-spacing:-.04em;margin:1rem 0;color:#b8d9ff}.sf-glasto-announcement p{max-width:55rem;line-height:1.6}.sf-glasto-announcement a{color:#b8d9ff;text-underline-offset:4px}`;
 })();
